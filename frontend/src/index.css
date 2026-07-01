@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #faf9f5;
+  --color-surface: #ffffff;
+  --color-sidebar: #f4f3ee;
+
+  --color-border: #e5e4df;
+  --color-border-strong: #d8d6cf;
+
+  --color-ink: #1f1e1d;
+  --color-ink-muted: #6b6a66;
+  --color-ink-faint: #9b9a95;
+
+  --color-accent: #c96442;
+  --color-accent-hover: #b5543a;
+  --color-accent-soft: #faeee6;
+  --color-accent-softer: #f4e3d8;
+
+  --font-sans:
+    "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+    Arial, sans-serif;
+
+  --shadow-soft:
+    0 1px 2px rgba(31, 30, 29, 0.04), 0 2px 8px rgba(31, 30, 29, 0.04);
+  --shadow-float:
+    0 4px 16px rgba(31, 30, 29, 0.08), 0 1px 3px rgba(31, 30, 29, 0.06);
+  --shadow-card:
+    0 1px 3px rgba(31, 30, 29, 0.06), 0 1px 2px rgba(31, 30, 29, 0.04);
+
+  --radius-xl2: 1.25rem;
+
+  --breakpoint-xs: 420px;
+}
+
+/* Geist — Vercel's open-source sans-serif, served via Fontsource's CDN
+   (jsdelivr), variable weight 100–900 in a single file. No npm install
+   required, same @import pattern as a Google Fonts link. */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/geist:vf@latest/latin-wght-normal.woff2)
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  font-family: var(--font-sans);
+}
+
+/* Slim, unobtrusive scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-strong);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #c5c3bc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
