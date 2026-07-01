@@ -1,6 +1,5 @@
 import os
 import time
-from openai import OpenAI
 from app.services.chunker import chunk_text
 from groq import Groq
 from dotenv import load_dotenv
