@@ -5,8 +5,9 @@ pydantic
 python-dotenv
 
 groq
+openai
 pinecone
-sentence-transformers
+requests
 
 pymupdf
 python-docx
