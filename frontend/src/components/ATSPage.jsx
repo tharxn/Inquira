@@ -1,4 +1,12 @@
-import { ClipboardCheck, Copy, Check } from "lucide-react";
+import {
+  ClipboardCheck,
+  Copy,
+  Check,
+  AlertCircle,
+  Lightbulb,
+  CheckCircle2,
+  XCircle,
+} from "lucide-react";
 import api from "../services/api";
 import UploadForm from "./UploadForm";
 import { useState, useEffect } from "react";
@@ -27,15 +35,9 @@ function ScoreCircle({ score }) {
       if (!startTime) startTime = timestamp;
       const elapsed = timestamp - startTime;
       const progress = Math.min(elapsed / duration, 1);
-
-      // Ease-out cubic: fast at start, decelerates to a stop
       const eased = 1 - Math.pow(1 - progress, 3);
-
       setDisplayed(Math.round(eased * score));
-
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      }
+      if (progress < 1) requestAnimationFrame(animate);
     };
 
     const raf = requestAnimationFrame(animate);
@@ -109,7 +111,7 @@ function SectionBadges({ sections }) {
 
   return (
     <div>
-      <p className="text-xs font-semibold text-ink-muted uppercase tracking-wide mb-3">
+      <p className="text-[11px] font-semibold text-ink-faint uppercase tracking-widest mb-3">
         Sections Detected
       </p>
       <div className="flex flex-wrap gap-2">
@@ -130,20 +132,29 @@ function SectionBadges({ sections }) {
   );
 }
 
-function ListSection({ title, items, dot }) {
+function SectionHeader({ icon: Icon, label, iconClass }) {
+  return (
+    <div className="flex items-center gap-2 mb-3">
+      <Icon size={15} className={iconClass} />
+      <p className="text-sm font-semibold text-ink">{label}</p>
+    </div>
+  );
+}
+
+function ListSection({ icon, iconClass, label, items, dot }) {
   if (!items || items.length === 0) return null;
   return (
     <div>
-      <p className="text-sm font-semibold text-ink-muted uppercase tracking-wide mb-3">
-        <span className="text-base not-italic">{title}</span>
-      </p>
-      <ul className="space-y-2">
+      <SectionHeader icon={icon} label={label} iconClass={iconClass} />
+      <ul className="space-y-2 pl-1">
         {items.map((item, i) => (
           <li
             key={i}
-            className="text-[15px] leading-relaxed text-ink flex gap-2 items-start"
+            className="text-[15px] leading-relaxed text-ink flex gap-2.5 items-start"
           >
-            <span className={`shrink-0 mt-[3px] ${dot}`}>●</span>
+            <span
+              className={`shrink-0 mt-[6px] w-1.5 h-1.5 rounded-full ${dot}`}
+            />
             <span>{item}</span>
           </li>
         ))}
@@ -152,13 +163,11 @@ function ListSection({ title, items, dot }) {
   );
 }
 
-function KeywordPills({ title, keywords, style }) {
+function KeywordPills({ icon, iconClass, label, keywords, style }) {
   if (!keywords || keywords.length === 0) return null;
   return (
     <div>
-      <p className="text-sm font-semibold text-ink-muted uppercase tracking-wide mb-3">
-        <span className="text-base not-italic">{title}</span>
-      </p>
+      <SectionHeader icon={icon} label={label} iconClass={iconClass} />
       <div className="flex flex-wrap gap-2">
         {keywords.map((kw, i) => (
           <span
@@ -192,6 +201,7 @@ function ResultCard({ result }) {
 
   return (
     <div className="mt-6 border border-border rounded-2xl bg-surface px-6 py-6 shadow-soft">
+      {/* Card header */}
       <div className="flex items-center justify-between mb-5 pb-4 border-b border-border">
         <h2 className="text-base font-semibold text-ink">ATS Report</h2>
         <button
@@ -207,6 +217,7 @@ function ResultCard({ result }) {
         </button>
       </div>
 
+      {/* Score + Sections */}
       <div className="flex flex-col sm:flex-row items-center gap-8 pb-6 mb-6 border-b border-border">
         <ScoreCircle score={result.score} />
         <div className="flex-1 w-full">
@@ -214,24 +225,33 @@ function ResultCard({ result }) {
         </div>
       </div>
 
+      {/* Issues + Suggestions + Keywords */}
       <div className="space-y-6">
         <ListSection
-          title="⚠️ Issues Found"
+          icon={AlertCircle}
+          iconClass="text-red-400"
+          label="Issues Found"
           items={result.issues}
-          dot="text-red-400"
+          dot="bg-red-400"
         />
         <ListSection
-          title="💡 Suggestions"
+          icon={Lightbulb}
+          iconClass="text-amber-400"
+          label="Suggestions"
           items={result.suggestions}
-          dot="text-amber-400"
+          dot="bg-amber-400"
         />
         <KeywordPills
-          title="✅ Keywords Found"
+          icon={CheckCircle2}
+          iconClass="text-green-500"
+          label="Keywords Found"
           keywords={result.keywords_found}
           style="bg-green-50 text-green-700 border-green-200"
         />
         <KeywordPills
-          title="❌ Keywords Missing"
+          icon={XCircle}
+          iconClass="text-red-400"
+          label="Keywords Missing"
           keywords={result.keywords_missing}
           style="bg-red-50 text-red-600 border-red-200"
         />
@@ -239,8 +259,6 @@ function ResultCard({ result }) {
     </div>
   );
 }
-
-// ── Main Page ───────────────────────────────────────────────────────
 
 function ATSPage() {
   const [loading, setLoading] = useState(false);
@@ -272,7 +290,6 @@ function ATSPage() {
 
   return (
     <div className="flex flex-col h-full bg-sidebar">
-      {/* Breadcrumb */}
       <div className="hidden md:flex items-center gap-1.5 px-4 sm:px-6 h-12 shrink-0 text-sm">
         <span className="text-ink-faint">Inquira</span>
         <span className="text-ink-faint">/</span>
@@ -281,7 +298,6 @@ function ATSPage() {
 
       <div className="flex-1 overflow-y-auto">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-          {/* Title */}
           <div className="flex items-center gap-3 mb-1.5">
             <div className="w-9 h-9 rounded-xl bg-accent flex items-center justify-center shrink-0">
               <ClipboardCheck size={18} className="text-white" />
@@ -295,11 +311,10 @@ function ATSPage() {
             section breakdown, keyword gaps, and actionable suggestions.
           </p>
 
-          {/* UploadForm — identical usage to SummarizerPage */}
           <UploadForm
             onUpload={handleUpload}
             isGenerating={loading}
-            accept=".pdf, .docx"
+            accept=".pdf,.docx"
             buttonLabel="Analyze Resume"
           />
 
@@ -310,7 +325,6 @@ function ATSPage() {
           )}
 
           {loading && <LoadingState />}
-
           {!loading && <ResultCard result={result} />}
         </div>
       </div>
