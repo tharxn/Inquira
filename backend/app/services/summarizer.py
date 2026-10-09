@@ -18,7 +18,7 @@ def summarize_document(text: str):
 
     for chunk in chunks:
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=[
                 {
                     "role": "system",
@@ -41,7 +41,7 @@ def summarize_document(text: str):
 
     try:
         final_response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=[
                 {
                     "role": "system",

@@ -66,7 +66,7 @@ def analyze_research_paper(text:str):
 
     for chunk in chunks:
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=[
                 {"role": "system", "content": CHUNK_EXTRACTION_PROMPT},
                 {"role": "user", "content": chunk}
@@ -79,7 +79,7 @@ def analyze_research_paper(text:str):
 
     try:
         final_response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=[
                 {"role": "system", "content": FINAL_STRUCTURE_PROMPT},
                 {"role": "user", "content": combined_extractions}
